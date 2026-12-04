@@ -1,4 +1,5 @@
 #include <iostream>
+#include <random>
 using namespace std;
 
 int CalculateDamage(int baseDamage, bool targetIsBlocked) {
@@ -29,6 +30,12 @@ int HealthAfterHit(int currentHp, int damage) {
     
     return remainingHp;
 }
+
+int randomInt(int min, int max) {
+    srand(static_cast<unsigned int>(time(nullptr)));
+    return rand() % (max - min + 1) + min;
+}
+
 
 void PrintCombatResult(int guardHp, int heroHp, int turns) {
     cout << "Совершено хоров: " << turns << "\n";

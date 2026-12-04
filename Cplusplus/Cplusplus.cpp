@@ -2,21 +2,71 @@
 #include <random>
 using namespace std; // Пространство имен, чтобы не писать std::
 
+int CalculateDamage(int baseDamage, bool targetIsBlocked) {
+    
+    if (targetIsBlocked) {
+        return baseDamage / 2; // Если цель поставила блок - то урон режется в двое
+    }
+    
+    return baseDamage;
+};
 
+int CalculateHealtAfterPoint(int currentHp, int maxHp, int healing) {
+    const int healedHp = currentHp * healing;
+    
+    if (healedHp > maxHp) {
+        return maxHp;
+    }
+    
+    return healedHp;
+}
+
+int HealthAfterHit(int currentHp, int damage) {
+    const int remainingHp = currentHp - damage;
+    
+    if (remainingHp < 0) {
+        return 0;
+    }
+    
+    return remainingHp;
+}
+
+int randomInt(int min, int max) {
+    srand(static_cast<unsigned int>(time(nullptr)));
+    return rand() % (max - min + 1) + min;
+}
+
+void printStat(string entity, int maxHp, int hp, int maxMana, int mana, int points) {
+    
+    if (maxMana == 0 or mana == 0) {
+        cout << entity << "\nHP: " << hp << "/" << maxHp << "\n";
+    }
+    else {
+        cout << entity << "\nHP: " << hp << "/" << maxHp
+            << "\nMana: " << mana << "/" << maxMana
+            << "\nPoints: " << points << "\n";
+    }
+}
+
+void choice(int choice) {
+    if (choice == 1) {
+        
+    }
+}
 
 int main(){
     setlocale(LC_ALL, "ru-Ru.utf-8");
-    srand(static_cast<unsigned int>(time(nullptr)));
     
     const int maxHeroHP = 100; // const - запрещает менять это значение после его задания
+    const int maxHeroMana = 100;
     const int swordDamage = 10;
     const int guardDamage = 11;
     const int potionHealing = 20;
-    const int heroMaxMana = 100;
+    
     
     int heroHP = maxHeroHP; // Задаем изменяемое здоровье (по умолчанию максимум)
-    int heroMana = heroMaxMana;
-    int guardHP = 50;
+    int heroMana = maxHeroMana;
+    int guardHP = 100;
     int potions = 2;
     
     /*guardHP -= swordDamage;
@@ -49,9 +99,7 @@ int main(){
     
     while (heroHP > 0 && guardHP > 0)
     {
-        cout << "\nГерой: " << heroHP << "/" << maxHeroHP << " HP " << heroMana << "/" << heroMaxMana << " mana" << "\n"
-            << " | Страж: " << guardHP << " HP" 
-            << " | Зелья: " << potions << "\n";
+        printStat("Герой", maxHeroHP, heroHP, maxHeroMana, heroMana, potions);
         cout << "1 - ударить, 2 - выпить зелье, 3 - блок, 4 - коричневый выстрел, 0 - уйти домой\n";
         cout << "Ваш ход: ";
         
