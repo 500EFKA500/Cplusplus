@@ -1,0 +1,6 @@
+[Cplusplus/Cplusplus.cpp]
+resharper_cpp_clang_tidy_clang_diagnostic_invalid_source_encoding_highlighting = none
+resharper_cpp_clang_tidy_clang_diagnostic_invalid_utf8_highlighting = none
+
+[*.{cpp,cc,cxx,h,hh,hpp,hxx}]
+resharper_cpp_brace_style = end_of_line
