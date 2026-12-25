@@ -18,8 +18,10 @@ void generateMaze(char maze[][mapSize]) {
         }
     }
 
-    int pathX[mapSize * mapSize];
-    int pathY[mapSize * mapSize];
+    // Only odd coordinates are pushed, once per cell.
+    constexpr int side = (mapSize - 1) / 2;
+    int pathX[side * side];
+    int pathY[side * side];
     int current = 0;
     pathX[current] = 1;
     pathY[current] = 1;
